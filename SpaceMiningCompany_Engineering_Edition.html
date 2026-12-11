@@ -608,6 +608,255 @@ main{display:grid;grid-template-columns:206px minmax(0,1fr);column-gap:15px;grid
 .frontier-feature .row{flex-wrap:wrap}
 .supply-watch .flight-table{margin-top:12px}
 .supply-watch td:nth-child(5){white-space:nowrap}
+/* Helix console chassis, monitors and switch banks */
+#gameShell{
+  --deck-amber:#ffd69c;
+  --deck-metal:#352f29;
+  --deck-edge:#76685a;
+  --deck-cut:#141212;
+  --deck-screen:#131c1a;
+  --deck-faint:#afa396;
+  font-variant-numeric:tabular-nums;
+  min-height:100dvh;
+  background:
+    radial-gradient(ellipse at 45% -18%,#42372b 0,transparent 60%),
+    repeating-linear-gradient(90deg,#0003 0 1px,transparent 1px 4px),
+    #171719;
+}
+#gameShell header{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto auto;
+  align-items:center;
+  gap:10px 18px;
+  padding:12px clamp(12px,2vw,32px);
+  border-bottom:3px solid #151213;
+  background:linear-gradient(180deg,#473e35,#282420 70%,#24221f);
+  box-shadow:inset 0 1px #8c7c62,0 3px 0 #67594a,0 9px 20px #0007;
+}
+#gameShell .identity{gap:10px;min-width:0}
+#gameShell .identity strong{
+  color:#f7e5c9;font-size:clamp(14px,1.45vw,22px);
+  letter-spacing:.035em;font-weight:800;overflow-wrap:anywhere;
+}
+#gameShell .identity small{color:#d9bc95;font:10px/1.4 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+#gameShell .sigil{
+  width:38px;height:38px;flex:none;border-radius:4px;border:1px solid #938169;
+  background:repeating-linear-gradient(135deg,#e7b26f 0 5px,#362719 5px 10px);
+  box-shadow:inset 0 0 0 7px #28221c,inset 0 0 0 8px #ad8761,0 2px 3px #000a;
+}
+#gameShell #toolbar{gap:7px;justify-content:center;align-items:center}
+#gameShell #toolbar .console-day{
+  font:700 13px/1.35 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--deck-amber);background:#1b1612;border:1px solid #17100d;border-radius:4px;
+  padding:9px 12px;white-space:nowrap;box-shadow:inset 0 1px 5px #000,0 1px #685643;
+  text-shadow:0 0 10px #f2975c91;
+}
+#gameShell :is(#toolbar button,#comMotion,.audio-settings summary,.module-button){
+  --key-top:#48413a;
+  --key-bottom:#24211f;
+  --key-ink:#f0e4d1;
+  --key-edge:#847362;
+  --key-rim:#a4937d;
+  --key-base:#100e0f;
+  position:relative;
+  border:1px solid var(--key-edge);
+  border-radius:4px;
+  color:var(--key-ink);
+  background:linear-gradient(180deg,var(--key-top),var(--key-bottom));
+  box-shadow:inset 0 1px var(--key-rim),inset 0 -2px #150f1166,0 3px 0 var(--key-base),0 4px 5px #0008;
+  font:700 11px/1.18 ui-monospace,monospace;
+  letter-spacing:.02em;
+  text-shadow:0 1px #0009;
+}
+#gameShell :is(#toolbar button,#comMotion,.audio-settings summary){min-height:34px}
+#gameShell :is(#toolbar button,#comMotion,.audio-settings summary):hover:not([aria-disabled=true]),
+#gameShell #controlRail .module-button:hover:not([aria-disabled=true]){filter:brightness(1.19);border-color:#c8af8b}
+#gameShell :is(#toolbar button,#comMotion,.audio-settings summary,.module-button):active:not([aria-disabled=true]){
+  transform:translateY(2px);
+  box-shadow:inset 0 1px 5px #0008,0 1px 0 var(--key-base);
+}
+#gameShell :is(#toolbar button,#comMotion,.audio-settings summary,.module-button):focus-visible{
+  outline:2px solid #ffe3ad;outline-offset:3px;z-index:2;
+}
+#gameShell :is(#toolbar button,#comMotion,.module-button):is([aria-current=page],[aria-current=location],[aria-pressed=true]),
+#gameShell .audio-settings[open] summary{
+  --key-top:#aa332b;
+  --key-bottom:#591811;
+  --key-ink:#fff1d9;
+  --key-edge:#f78066;
+  --key-rim:#ffd1a5;
+  --key-base:#310d0d;
+  text-shadow:0 0 8px #ffe0b57a,0 1px #390000;
+  box-shadow:inset 0 1px var(--key-rim),inset 0 0 9px #e3443c55,0 2px 0 var(--key-base),0 0 13px #fb493d60;
+}
+#gameShell header select{color:#f4dfc3;background:#28211b;border-color:#7d6a50;border-radius:3px}
+#gameShell main{
+  width:min(1536px,100%);
+  padding:18px clamp(10px,1.65vw,25px) 24px;
+  grid-template-columns:246px minmax(0,1fr);
+  column-gap:14px;
+  align-items:start;
+}
+#gameShell #controlRail{
+  display:block;margin:0;padding:12px;
+  background:
+    radial-gradient(circle at 8px 8px,#3f3630 1px,#7a6957 2px,#211d1b 3px,transparent 4px),
+    radial-gradient(circle at calc(100% - 8px) 8px,#3f3630 1px,#7a6957 2px,#211d1b 3px,transparent 4px),
+    linear-gradient(165deg,#3b342e,#211e1d 72%);
+  border:1px solid #786955;border-radius:7px;
+  box-shadow:inset 0 1px #a89377,inset 0 -2px #0d0c0d,0 6px 24px #0007;
+}
+#gameShell #controlRail h2{
+  margin:3px 2px 9px;padding-bottom:6px;border-bottom:1px solid #786754;
+  color:#ebd0a8;font:700 10px/1.4 ui-monospace,monospace;letter-spacing:.15em;
+}
+#gameShell #controlRail .rail-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 6px;margin-bottom:11px}
+#gameShell #controlRail .module-button{
+  display:grid;grid-template-rows:21px auto;justify-items:center;align-content:center;gap:3px;
+  min-height:54px;min-width:0;padding:6px 2px 5px;width:100%;text-align:center;
+}
+#gameShell #controlRail .module-button svg{width:21px;height:21px;color:#dfc9ae;align-self:center}
+#gameShell #controlRail .module-button:is([aria-current=page],[aria-current=location],[aria-pressed=true]) svg{color:#fff1d9;filter:drop-shadow(0 0 3px #ffbf99b3)}
+#gameShell #controlRail .module-button .key-label{
+  position:static;width:auto;height:auto;clip-path:none;overflow:visible;
+  font-size:9px;text-transform:uppercase;letter-spacing:.035em;overflow-wrap:anywhere;
+}
+#gameShell #controlRail .module-button::after{
+  content:"";position:absolute;top:5px;right:5px;width:5px;height:5px;border-radius:50%;
+  background:#171411;box-shadow:0 0 0 1px #6d5846,inset 0 1px 2px #000;
+}
+#gameShell #controlRail .module-button:is([aria-current=page],[aria-current=location],[aria-pressed=true])::after{
+  background:#ffceac;box-shadow:0 0 0 1px #ff735a,0 0 7px 2px #ff7254;
+}
+#gameShell #controlRail .module-button.incoming{animation:none}
+#gameShell #controlRail .module-button.incoming:not([aria-current=page])::after{
+  background:#ffcc73;box-shadow:0 0 0 1px #8a5928,0 0 6px #ffa75c;
+}
+#gameShell #controlRail .module-button[aria-disabled=true]{opacity:.56;cursor:not-allowed}
+#gameShell #controlRail .tip{
+  left:calc(100% + 5px);right:auto;top:0;border-radius:4px;
+  color:#f3e1c8;background:#221c18;border-color:#947958;direction:ltr;
+}
+#gameShell #controlRail .tip b{color:var(--deck-amber)}
+#gameShell #controlRail .module{direction:ltr}
+#gameShell #locationLabel{
+  margin:9px 0 12px;padding:7px 8px;border:1px solid #100d0d;border-radius:3px;
+  color:#ffc688;background:#201914;box-shadow:inset 0 1px 6px #000,0 1px #6f5a46;
+  font:700 11px/1.35 ui-monospace,monospace;
+}
+#gameShell #commandDeck{
+  grid-template-columns:minmax(0,1fr) 218px;gap:10px;margin:0 0 10px;padding:10px;
+  border:1px solid #847257;border-radius:9px;background:linear-gradient(160deg,#4a4035,#242120 64%);
+  box-shadow:inset 0 1px #b29b7d,inset 0 -2px #0e0b09,0 7px 21px #0007;
+}
+#gameShell .command-visual{
+  min-height:245px;overflow:hidden;border:1px solid #08090a;border-radius:8px;
+  background:#0b161b;box-shadow:0 1px #726453,inset 0 0 0 2px #151312;
+}
+#gameShell .command-visual::after{
+  content:"";position:absolute;z-index:0;inset:0;pointer-events:none;border-radius:inherit;
+  background:repeating-linear-gradient(0deg,#0003 0 1px,transparent 1px 4px);
+  box-shadow:inset 0 0 20px 6px #0a0808b5;
+}
+#gameShell .command-title{position:relative;z-index:1;padding:11px 13px;background:linear-gradient(110deg,#161b18e8,#131a16a3 48%,transparent 90%)}
+#gameShell .command-title h1{
+  font:800 clamp(19px,2.9vw,30px)/1.2 ui-monospace,monospace;
+  letter-spacing:.045em;text-transform:uppercase;color:#ffe2b6;text-shadow:0 0 12px #f2945370;
+}
+#gameShell .command-title p{color:#f0cda0;font:11px/1.4 ui-monospace,monospace}
+#gameShell .command-data,.resources .resource{
+  min-width:0;border:1px solid #0b0b0a;border-radius:4px;color:#ffdb9d;
+  background:linear-gradient(140deg,#262319,#171913 70%);
+  box-shadow:inset 0 2px 8px #0a0906,0 1px #695c48;
+  font-family:ui-monospace,monospace;
+}
+#gameShell .command-data{padding:12px}
+#gameShell .command-data dl div{border-color:#4b402f;min-width:0}
+#gameShell .command-data :is(dt,#comTrack){color:#d7bd92}
+#gameShell #comStatus{color:#c7e5a0}
+#gameShell #comStatus.jammed{color:var(--deck-amber)}
+#gameShell .resources{gap:6px}
+#gameShell .resource{padding:7px 9px}
+#gameShell .resource small{color:#d9c098;font-size:10px;text-transform:uppercase;letter-spacing:.05em}
+#gameShell .resource strong{color:#ffda9c;text-shadow:0 0 10px #e28e4730}
+#gameShell .resource em{color:#c5dd9f}
+#gameShell .resource em.down{color:#ff9e8e}
+#gameShell .layout{margin-top:12px;gap:10px}
+#gameShell .layout>.panel{
+  border-color:#65584a;border-radius:6px;
+  box-shadow:inset 0 1px #7a6a5155,0 3px 9px #0005;
+}
+@media(max-width:1170px){
+  #gameShell header{grid-template-columns:minmax(0,1fr) auto auto}
+  #gameShell #toolbar{grid-row:2;grid-column:1/-1;justify-content:start}
+  #gameShell main{grid-template-columns:224px minmax(0,1fr);column-gap:10px}
+}
+@media(max-width:760px){
+  #gameShell main{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"command" "rail" "res" "outcome" "content" "notice";
+    row-gap:9px;
+  }
+  #gameShell #controlRail{position:relative;top:auto;z-index:4}
+  #gameShell #controlRail .rail-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  #gameShell #controlRail .tip{top:calc(100% + 5px);left:0;right:auto;width:min(177px,45vw)}
+  #gameShell #controlRail .module:is(:nth-child(6n),:nth-child(6n - 1)) .tip{left:auto;right:0}
+  #gameShell #commandDeck{margin-bottom:0}
+  #gameShell .layout{margin-top:0}
+}
+@media(max-width:540px){
+  #gameShell header{gap:8px;padding:9px}
+  #gameShell .identity .sigil{width:28px;height:28px}
+  #gameShell .identity small{letter-spacing:.025em;font-size:9px}
+  #gameShell header>label{font-size:0}
+  #gameShell header>label select{font-size:11px;padding:4px 2px}
+  #gameShell #toolbar button{padding:6px 7px;font-size:10px}
+  #gameShell #toolbar .console-day{padding:7px;font-size:11px}
+  #gameShell main{padding-top:11px}
+  #gameShell #commandDeck{grid-template-columns:minmax(0,1fr);gap:5px;padding:6px}
+  #gameShell .command-visual{min-height:160px}
+  #gameShell .command-title{padding:6px 8px}
+  #gameShell #comMotion{font-size:10px;padding:4px 6px}
+  #gameShell .command-data{padding:6px 8px}
+  #gameShell .command-data dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:2px 0}
+  #gameShell .command-data dl div{display:block;padding:2px 0}
+  #gameShell .command-data dd{text-align:left}
+  #gameShell #comTrack{margin-top:3px;font-size:11px}
+  #gameShell #controlRail{padding:9px}
+  #gameShell #controlRail .module-button{min-height:47px}
+  #gameShell #controlRail .module-button .key-label{font-size:8px}
+}
+@media(max-width:365px){
+  #gameShell #controlRail .rail-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  #gameShell #controlRail .module:is(:nth-child(6n),:nth-child(6n - 1)) .tip{left:0;right:auto}
+  #gameShell #controlRail .module:is(:nth-child(5n),:nth-child(5n - 1)) .tip{left:auto;right:0}
+}
+#gameShell .layout>.panel{
+  background:linear-gradient(150deg,#212322,#151919 78%);
+}
+#gameShell .layout .muted{color:#bec0b5}
+#gameShell .layout button[data-action]:not(.base-tile,.body,.world-tile,.star,.asteroid-control,.intercept-control){
+  border-color:#7b6a55;
+  border-radius:4px;
+  color:#f4e5cc;
+  background:linear-gradient(180deg,#433a31,#2c2622);
+  box-shadow:inset 0 1px #8b7862,0 2px 0 #100e0c;
+}
+#gameShell .layout button[data-action].primary:not(.base-tile,.body,.world-tile,.star,.asteroid-control,.intercept-control){
+  border-color:#aa8a5c;
+  color:#fff0cd;
+  background:linear-gradient(180deg,#675031,#3b2e20);
+  box-shadow:inset 0 1px #c1a47c,0 2px 0 #16110c;
+}
+#gameShell .layout button[data-action]:is(.active,[aria-pressed=true]):not(.base-tile,.body,.world-tile,.star,.asteroid-control,.intercept-control){
+  border-color:#f78066;color:#fff1d9;
+  background:linear-gradient(180deg,#aa332b,#591811);
+  box-shadow:inset 0 1px #ffd1a5,0 2px 0 #310d0d,0 0 10px #fb493d60;
+}
+#gameShell .layout button[data-action]:hover:not(:disabled,.base-tile,.body,.world-tile,.star,.asteroid-control,.intercept-control){
+  filter:brightness(1.17);
+}
+
 </style>
 </head>
 <body>
@@ -653,7 +902,7 @@ main{display:grid;grid-template-columns:206px minmax(0,1fr);column-gap:15px;grid
 <label>Jezik <select id="gameLanguage"><option value="sr" lang="sr-Latn">Srpski</option><option value="en" lang="en">English</option></select></label></header>
 <main><nav id="controlRail" aria-label="Globalne i sektorske komande"></nav><section id="commandDeck" tabindex="-1" aria-label="Komandni ekran">
  <div class="command-visual"><canvas id="commandCanvas" width="970" height="375" aria-hidden="true"></canvas>
- <div class="command-title"><div><h1>Komanda Heliks</h1><p id="comDay"></p></div><button type="button" id="comMotion">Pauziraj grafiku</button></div></div>
+ <div class="command-title"><div><h1>Komanda Heliks</h1><p id="comDay"></p></div><button type="button" id="comMotion" aria-label="Animacija komandnog ekrana">Pauziraj grafiku</button></div></div>
  <div class="command-data"><div id="comStatus"><span id="comSignal"></span></div>
  <dl><div><dt>Energija</dt><dd id="comPower"></dd></div><div><dt>Teretnjaci</dt><dd id="comFleet"></dd></div><div><dt>Kolonije</dt><dd id="comColonies"></dd></div></dl>
  <p id="comTrack"></p></div></section><div class="resources" id="resources"></div><div id="outcome"></div><div class="layout"><section class="panel" id="view"></section><aside class="panel side" id="side"></aside></div><div id="notice" class="notice" role="status"></div></main></div>
@@ -1620,6 +1869,22 @@ Object.assign(ENGLISH,{
  'prvi mogući polazak':'earliest departure',
  'Dostignut je limit od 12 ruta.':'The 12-route limit has been reached.'
 });
+Object.assign(ENGLISH,{
+ 'Automatsko vrijeme':'Automatic time',
+ 'Animacija komandnog ekrana':'Command display animation',
+ 'Gosti':'Guests',
+ 'Baza':'Base',
+ 'Planer':'Planner',
+ 'Servis':'Service',
+ 'Pojas':'Belt',
+ 'Rute':'Routes',
+ 'Zalihe':'Stores',
+ 'Nalazišta':'Deposits',
+ 'Sistemi':'Systems',
+ 'Radionica':'Industry',
+ 'Nauka':'Research',
+ 'Teret':'Cargo'
+});
 const translationPattern=new RegExp('(?<![\\p{L}\\p{N}_])(?:'+Object.keys(ENGLISH)
  .sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^{}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}\\p{N}_])','gu');
 function tr(value){
@@ -2417,12 +2682,19 @@ function globalNav(){
   return icon;
  }).join('');
 }
+const CONSOLE_KEY_LABELS={
+ visitors:'Gosti',base:'Baza',planner:'Planer',workshop:'Servis',belt:'Pojas',
+ routes:'Rute',control:'Kontrola',inventory:'Inventar',deposits:'Nalazišta',stars:'Sistemi',
+ industry:'Radionica',research:'Nauka',stock:'Zalihe',logistics:'Teret'
+};
 function deckIcon(id,name,tip,group,locked=false){
  const icon=DECK_ICONS[id]||MODULE_ICONS[id]||MODULE_ICONS.station;
  const signal=id==='news'&&deck().unread?' incoming':'';
- const key=group+'-'+id,active=id==='time'?!!auto:tab===id;
- return `<span class="module"><button class="module-button ${active?'active':''}${signal}" type="button" data-action="${group}" data-id="${id}" aria-label="${name}" aria-describedby="tip-${key}" aria-current="${active}" ${locked?'aria-disabled="true"':''}>
- <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon}</svg><span>${name}</span></button><span class="tip" id="tip-${key}" role="tooltip"><b>${name}</b>${locked?'Izgradi orbitalnu postaju u Hangaru.':tip}</span></span>`;
+ const key=group+'-'+id;
+ const active=!locked&&(id==='time'?!!auto:id==='earth'?locationId==='earth':tab===id);
+ const status=id==='time'?`aria-pressed="${active}"`:`aria-current="${active?(id==='earth'?'location':'page'):'false'}"`;
+ return `<span class="module"><button class="module-button ${active?'active':''}${signal}" type="button" data-action="${group}" data-id="${id}" aria-label="${name}" aria-describedby="tip-${key}" ${status} ${locked?'aria-disabled="true"':''}>
+ <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon}</svg><span class="key-label" aria-hidden="true">${CONSOLE_KEY_LABELS[id]||name}</span></button><span class="tip" id="tip-${key}" role="tooltip"><b>${name}</b>${locked?'Izgradi orbitalnu postaju u Hangaru.':tip}</span></span>`;
 }
 function locationHeader(h,desc){return title(h,desc)+'<p class="tag">Lokacija · '+esc(localName())+'</p>'}
 const LOCAL_WORK={
@@ -2928,7 +3200,7 @@ function render(){
  }
  const reserveDraft=tab==='planner'?PLAN_RESERVES.map(key=>[key,$('planner-reserve-'+key)?.value]):[];
  const {delta}=economy(),[mission,brief,steps]=chapter();
- $('toolbar').innerHTML=`<span class="tag">Dan ${state.day}</span>${button('+1 dan','advance','1',true,'primary')}${button('+5 dana','advance','5')}${button(auto?'Pauza':'Automatski','auto')}${button('Kontrola ruta','global','routes')}${button('Sačuvaj u pregledaču','save-browser')}${button('Preuzmi JSON fajl','export')}${button('LOAD','load-options')}`;
+ $('toolbar').innerHTML=`<span class="tag console-day">Dan ${state.day}</span>${button('+1 dan','advance','1',true,'primary')}${button('+5 dana','advance','5')}<button type="button" data-action="auto" data-id="" aria-label="Automatsko vrijeme" aria-pressed="${!!auto}">${auto?'Pauza':'Automatski'}</button><button type="button" data-action="global" data-id="routes" aria-current="${tab==='routes'?'page':'false'}">Kontrola ruta</button>${button('Sačuvaj u pregledaču','save-browser')}${button('Preuzmi JSON fajl','export')}${button('LOAD','load-options')}`;
  $('resources').innerHTML=Object.entries(RES).map(([id,name])=>`<div class="resource"><small>${name}</small><strong>${amount(state.res[id])}</strong><em class="${delta[id]<0?'down':''}">${delta[id]>=0?'+':''}${delta[id]}/d</em></div>`).join('');
  const rail=$('controlRail'), stamp=[tab,locationId,!!auto,deck().unread,deck().posts.length,language].join('|');
  if(rail.dataset.stamp!==stamp){
