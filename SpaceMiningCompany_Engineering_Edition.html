@@ -1069,38 +1069,38 @@ main{display:grid;grid-template-columns:206px minmax(0,1fr);column-gap:15px;grid
 #commandWindow[open]{display:flex;flex-direction:column}
 .crt-dialog::backdrop{background:#090909b8}
 @media(prefers-reduced-motion:no-preference){
-  .crt-dialog[open]{animation:crt-power-up 350ms cubic-bezier(.16,.67,.28,1) both}
-  .crt-dialog[open].crt-powering-off{animation:crt-power-down 250ms ease-in both}
-  .crt-dialog[open]::backdrop{animation:crt-backdrop-in 350ms ease-out both}
-  .crt-dialog[open].crt-powering-off::backdrop{animation:crt-backdrop-out 250ms ease-in both}
+  .crt-dialog[open]{animation:crt-power-up 580ms cubic-bezier(.16,.67,.28,1) both}
+  .crt-dialog[open].crt-powering-off{animation:crt-power-down 460ms ease-in both}
+  .crt-dialog[open]::backdrop{animation:crt-backdrop-in 580ms ease-out both}
+  .crt-dialog[open].crt-powering-off::backdrop{animation:crt-backdrop-out 460ms ease-in both}
   .crt-dialog[open]::after{
     content:"";position:absolute;inset:0;z-index:10;border-radius:inherit;pointer-events:none;
     background:radial-gradient(ellipse at center,#c4ffdf,#52b58c 68%,#22684e);
-    animation:crt-phosphor-in 350ms ease-out both;
+    animation:crt-phosphor-in 580ms ease-out both;
   }
-  .crt-dialog[open].crt-powering-off::after{animation:crt-phosphor-out 250ms ease-in both}
+  .crt-dialog[open].crt-powering-off::after{animation:crt-phosphor-out 460ms ease-in both}
 }
 @keyframes crt-power-up{
   0%{transform:scale(.06,.006);opacity:0}
-  27%{transform:scale(.96,.007);opacity:1}
-  69%{transform:scale(1,.96);opacity:1}
+  12%,32%{transform:scale(.96,.015);opacity:1}
+  78%{transform:scale(1,.96);opacity:1}
   100%{transform:scale(1);opacity:1}
 }
 @keyframes crt-power-down{
   0%{transform:scale(1);opacity:1}
-  57%{transform:scale(.99,.007);opacity:1}
-  73%{transform:scale(.75,.007);opacity:.95}
-  100%{transform:scale(.05,.004);opacity:0}
+  49%,72%{transform:scale(.98,.015);opacity:1}
+  87%,92%{transform:scale(.012,.014);opacity:.85}
+  100%{transform:scale(.006,.007);opacity:0}
 }
 @keyframes crt-phosphor-in{
-  0%,27%{opacity:1}
-  61%{opacity:.13}
+  0%,32%{opacity:1}
+  70%{opacity:.13}
   100%{opacity:0}
 }
 @keyframes crt-phosphor-out{
   0%{opacity:0}
-  37%{opacity:.09}
-  57%,100%{opacity:1}
+  33%{opacity:.09}
+  49%,100%{opacity:1}
 }
 @keyframes crt-backdrop-in{from{opacity:0}to{opacity:1}}
 @keyframes crt-backdrop-out{from{opacity:1}to{opacity:0}}
