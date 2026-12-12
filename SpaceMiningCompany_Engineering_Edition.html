@@ -1067,7 +1067,43 @@ main{display:grid;grid-template-columns:206px minmax(0,1fr);column-gap:15px;grid
   box-shadow:inset 0 1px #bb9476,0 20px 75px #000c;
 }
 #commandWindow[open]{display:flex;flex-direction:column}
-:is(#commandWindow,#loadDialog,#ops-scenario-dialog)::backdrop{background:#090909b8}
+.crt-dialog::backdrop{background:#090909b8}
+@media(prefers-reduced-motion:no-preference){
+  .crt-dialog[open]{animation:crt-power-up 350ms cubic-bezier(.16,.67,.28,1) both}
+  .crt-dialog[open].crt-powering-off{animation:crt-power-down 250ms ease-in both}
+  .crt-dialog[open]::backdrop{animation:crt-backdrop-in 350ms ease-out both}
+  .crt-dialog[open].crt-powering-off::backdrop{animation:crt-backdrop-out 250ms ease-in both}
+  .crt-dialog[open]::after{
+    content:"";position:absolute;inset:0;z-index:10;border-radius:inherit;pointer-events:none;
+    background:radial-gradient(ellipse at center,#c4ffdf,#52b58c 68%,#22684e);
+    animation:crt-phosphor-in 350ms ease-out both;
+  }
+  .crt-dialog[open].crt-powering-off::after{animation:crt-phosphor-out 250ms ease-in both}
+}
+@keyframes crt-power-up{
+  0%{transform:scale(.06,.006);opacity:0}
+  27%{transform:scale(.96,.007);opacity:1}
+  69%{transform:scale(1,.96);opacity:1}
+  100%{transform:scale(1);opacity:1}
+}
+@keyframes crt-power-down{
+  0%{transform:scale(1);opacity:1}
+  57%{transform:scale(.99,.007);opacity:1}
+  73%{transform:scale(.75,.007);opacity:.95}
+  100%{transform:scale(.05,.004);opacity:0}
+}
+@keyframes crt-phosphor-in{
+  0%,27%{opacity:1}
+  61%{opacity:.13}
+  100%{opacity:0}
+}
+@keyframes crt-phosphor-out{
+  0%{opacity:0}
+  37%{opacity:.09}
+  57%,100%{opacity:1}
+}
+@keyframes crt-backdrop-in{from{opacity:0}to{opacity:1}}
+@keyframes crt-backdrop-out{from{opacity:1}to{opacity:0}}
 .command-window-bar{
   display:flex;flex:none;align-items:center;justify-content:space-between;gap:12px;
   padding:9px 14px;border-bottom:1px solid #8b6247;
@@ -1121,7 +1157,7 @@ main{display:grid;grid-template-columns:206px minmax(0,1fr);column-gap:15px;grid
  </div>
  <p class="splash-credit">by Bojan Djokic</p>
 </section>
-<dialog id="loadDialog" aria-labelledby="loadTitle">
+<dialog class="crt-dialog" id="loadDialog" aria-labelledby="loadTitle">
  <button class="dialog-dismiss" type="button" id="closeLoad" aria-label="Zatvori opcije učitavanja">×</button>
  <h2 id="loadTitle">Opcije učitavanja</h2>
  <div class="load-choice"><button type="button" id="browserAuto">Nastavi iz automatskog zapisa</button><span class="load-info" id="browserAutoInfo"></span></div>
@@ -1129,7 +1165,7 @@ main{display:grid;grid-template-columns:206px minmax(0,1fr);column-gap:15px;grid
  <div class="load-choice"><button type="button" class="primary" id="browserFile">Učitaj JSON fajl</button></div>
  <p id="loadStatus" role="status"></p>
 </dialog>
-<dialog id="ops-scenario-dialog" aria-labelledby="ops-scenario-title">
+<dialog class="crt-dialog" id="ops-scenario-dialog" aria-labelledby="ops-scenario-title">
  <button class="dialog-dismiss" type="button" data-action="ops-close" data-id="" aria-label="Zatvori scenarije">×</button>
  <h2 id="ops-scenario-title">Scenariji</h2><div id="ops-scenario-cards"></div>
 </dialog>
@@ -1189,7 +1225,7 @@ main{display:grid;grid-template-columns:206px minmax(0,1fr);column-gap:15px;grid
 <nav id="controlRail" aria-label="Globalne i sektorske komande"></nav>
 <div id="notice" class="notice" role="status"></div>
 </main>
-<dialog id="commandWindow" aria-labelledby="commandWindowTitle">
+<dialog class="crt-dialog" id="commandWindow" aria-labelledby="commandWindowTitle">
  <div class="command-window-bar">
   <h2 id="commandWindowTitle"></h2>
   <button type="button" class="dialog-dismiss" id="closeCommand" aria-label="Zatvori prozor" autofocus>×</button>
@@ -2322,7 +2358,7 @@ function startSetup(){
  $('browserAuto').onclick=()=>fromBrowser(SAVE);
  $('browserManual').onclick=()=>fromBrowser(MANUAL_SAVE);
  $('browserFile').onclick=()=>$('import').click();
- $('closeLoad').onclick=()=>$('loadDialog').close();
+ $('closeLoad').onclick=()=>dismissCrtDialog($('loadDialog'));
  chooseLanguage(language);
  const art=$('splashImage');
  const finish=()=>{
@@ -3775,6 +3811,19 @@ function openCommandWindow(source){
  commandWindow.showModal();
 }
 
+function dismissCrtDialog(dialog){
+ if(!dialog.open||dialog.classList.contains('crt-powering-off'))return;
+ dialog.classList.add('crt-powering-off');
+ const powerDown=dialog.getAnimations?.().find(animation=>animation.animationName==='crt-power-down');
+ const finish=()=>{
+  if(!dialog.classList.contains('crt-powering-off'))return;
+  dialog.classList.remove('crt-powering-off');
+  dialog.close();
+ };
+ if(powerDown)powerDown.finished.then(finish,finish);
+ else finish();
+}
+
 function bindDialogDismiss(dialog){
  let startedOutside=false;
  const onBackdrop=event=>{
@@ -3782,9 +3831,23 @@ function bindDialogDismiss(dialog){
   const {top,right,bottom,left}=dialog.getBoundingClientRect();
   return event.clientX<left||event.clientX>right||event.clientY<top||event.clientY>bottom;
  };
+ dialog.addEventListener('cancel',event=>{
+  event.preventDefault();
+  dismissCrtDialog(dialog);
+ });
+ dialog.addEventListener('close',()=>{
+  startedOutside=false;
+  if(!dialog.open)dialog.classList.remove('crt-powering-off');
+ });
+ dialog.addEventListener('click',event=>{
+  if(dialog.classList.contains('crt-powering-off')){
+   event.preventDefault();
+   event.stopImmediatePropagation();
+  }
+ },true);
  dialog.addEventListener('pointerdown',event=>{startedOutside=onBackdrop(event)});
  dialog.addEventListener('click',event=>{
-  if(startedOutside&&onBackdrop(event))dialog.close();
+  if(startedOutside&&onBackdrop(event))dismissCrtDialog(dialog);
   startedOutside=false;
  });
 }
@@ -3793,7 +3856,7 @@ bindDialogDismiss(commandWindow);
 bindDialogDismiss($('loadDialog'));
 bindDialogDismiss($('ops-scenario-dialog'));
 
-$('closeCommand').addEventListener('click',()=>commandWindow.close());
+$('closeCommand').addEventListener('click',()=>dismissCrtDialog(commandWindow));
 commandWindow.addEventListener('close',()=>{
  if(commandWindow.open||!started)return;
  if(manualDefenseRunning()){
@@ -7447,7 +7510,7 @@ function showScenarioPicker(){
 }
 function runScenarioAction(action,id){
  if(action==='ops-pick'){showScenarioPicker();return}
- if(action==='ops-close'){$('ops-scenario-dialog').close();return}
+ if(action==='ops-close'){dismissCrtDialog($('ops-scenario-dialog'));return}
  if(action==='ops-campaign'){
   if(!started||!deck().scenario)return;
   enterGame(readSave(SAVE));
